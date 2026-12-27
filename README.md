@@ -8,16 +8,10 @@ Everything the server needs is in `site/`. It's plain HTML, CSS and JavaScript, 
 
 ## Publish
 
-Find the domain's web folder on the server:
+From the repository's folder, copy the site into the domain's web folder:
 
 ```bash
-ssh c81565drathar@wh16.rackhost.hu 'pwd; ls -la'
-```
-
-Then copy the site into it, replacing `WEB_FOLDER`:
-
-```bash
-scp -r site/. c81565drathar@wh16.rackhost.hu:WEB_FOLDER/
+scp -r site/. c81565drathar@wh16.rackhost.hu:web/drathar.dev/
 ```
 
 The font is [Gabarito](site/assets/gabarito-OFL.txt), under the SIL Open Font License.
