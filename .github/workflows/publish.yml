@@ -32,6 +32,6 @@ jobs:
           printf '%s\n' "$SSH_PRIVATE_KEY" > "$keys/key"
           printf '%s\n' "$SSH_KNOWN_HOSTS" > "$keys/known_hosts"
           chmod -R u=rwX,go=rX site
-          scp -rp -i "$keys/key" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 \
+          scp -r -i "$keys/key" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 \
             -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$keys/known_hosts" \
-            site/. c81565drathar@wh16.rackhost.hu:web/drathar.dev/
+            site/* c81565drathar@wh16.rackhost.hu:
