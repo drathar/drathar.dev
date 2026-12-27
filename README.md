@@ -8,7 +8,14 @@ Everything the server needs is in `site/`. It's plain HTML, CSS and JavaScript, 
 
 ## Publish
 
-From the repository's folder, copy the site into the domain's web folder:
+Every push to `main` that changes `site/` uploads it to the server (`.github/workflows/publish.yml`). To upload without a change, open Actions, Publish, and choose Run workflow. Files removed from `site/` stay on the server until you delete them there.
+
+The upload needs two repository secrets:
+
+- `SSH_PRIVATE_KEY`: a key without a passphrase, made only for this. Its public half goes in the server's `~/.ssh/authorized_keys`.
+- `SSH_KNOWN_HOSTS`: the server's line from `ssh-keyscan wh16.rackhost.hu`, so the upload can tell it's the right server.
+
+To upload by hand:
 
 ```bash
 scp -r site/. c81565drathar@wh16.rackhost.hu:web/drathar.dev/
