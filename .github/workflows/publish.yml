@@ -34,4 +34,4 @@ jobs:
           chmod -R u=rwX,go=rX site
           scp -r -i "$keys/key" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 \
             -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$keys/known_hosts" \
-            site/* c81565drathar@wh16.rackhost.hu:
+            site/* c81565drathar@wh16.rackhost.hu:/web/drathar.dev/

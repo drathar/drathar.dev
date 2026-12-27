@@ -8,7 +8,7 @@ Everything the server needs is in `site/`. It's plain HTML, CSS and JavaScript, 
 
 ## Publish
 
-Every push to `main` that changes `site/` uploads it to the SSH home folder, which is the web folder (`.github/workflows/publish.yml`). To upload without a change, open Actions, Publish, and choose Run workflow. Files removed from `site/` stay on the server until you delete them there.
+Every push to `main` that changes `site/` uploads it to `/web/drathar.dev` on the server (`.github/workflows/publish.yml`). To upload without a change, open Actions, Publish, and choose Run workflow. Files removed from `site/` stay on the server until you delete them there.
 
 The upload needs two repository secrets:
 
@@ -18,7 +18,7 @@ The upload needs two repository secrets:
 To upload by hand:
 
 ```bash
-scp -r site/* c81565drathar@wh16.rackhost.hu:
+scp -r site/* c81565drathar@wh16.rackhost.hu:/web/drathar.dev/
 ```
 
 The font is [Gabarito](site/assets/gabarito-OFL.txt), under the SIL Open Font License.
