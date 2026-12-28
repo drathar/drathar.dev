@@ -1,4 +1,29 @@
 // One of the game's challenges, medium-24. A9 is the only square that wins.
+const TEXT = {
+  en: {
+    mine: "yours", theirs: "the computer’s", empty: "empty",
+    ask: "Which square wins?",
+    added: square => `You added ${square}.`,
+    generation: number => `Generation ${number} of 3`,
+    won: square => `${square} it is! Ready for a computer that fights back?`,
+    diedOut: square => `${square}: your cells died out.`,
+    survived: (square, left) => `${square}: ${left} dark ${left === 1 ? "cell" : "cells"} survived.`,
+    badEmail: "That email address doesn’t look right. Please check it.",
+    failed: "That didn’t go through. Please write to hello@drathar.dev instead, and I’ll add you.",
+  },
+  hu: {
+    mine: "a tiéd", theirs: "a gépé", empty: "üres",
+    ask: "Melyik mező nyer?",
+    added: square => `Ide tettél: ${square}.`,
+    generation: number => `${number}. generáció a 3-ból`,
+    won: square => `${square}: ez az! Jöhet egy gép, amelyik vissza is vág?`,
+    diedOut: square => `${square}: elfogytak a sejtjeid.`,
+    survived: (square, left) => `${square}: ${left} sötét sejt életben maradt.`,
+    badEmail: "Ez az e-mail-cím nem tűnik jónak. Nézd meg még egyszer!",
+    failed: "Ez most nem ment át. Írj inkább a hello@drathar.dev címre, és felveszlek.",
+  },
+}[document.documentElement.lang];
+
 const COLUMNS = 9, ROWS = 12, START = { C9: "m", E9: "m", B10: "m", B5: "c", D5: "c", B6: "c", E6: "c", C7: "c" };
 const board = document.getElementById("board"), say = document.getElementById("status");
 const again = document.getElementById("again"), won = document.getElementById("won");
@@ -24,7 +49,7 @@ const count = side => cells.filter(cell => cell === side).length;
 function draw(placed = -1) {
   squares.forEach((square, i) => {
     square.className = cells[i] + (i === placed ? " new" : "");
-    square.ariaLabel = `${name(i)}, ${{ m: "yours", c: "the computer’s" }[cells[i]] || "empty"}`;
+    square.ariaLabel = `${name(i)}, ${{ m: TEXT.mine, c: TEXT.theirs }[cells[i]] || TEXT.empty}`;
   });
 }
 function reset() {
@@ -32,7 +57,7 @@ function reset() {
   busy = false;
   board.classList.remove("busy");
   again.hidden = won.hidden = true;
-  say.textContent = "Which square wins?";
+  say.textContent = TEXT.ask;
   draw();
 }
 const wait = () => new Promise(done => setTimeout(done, 800));
@@ -41,19 +66,19 @@ async function place(i) {
   busy = true;
   board.classList.add("busy");
   cells[i] = "m";
-  say.textContent = `You added ${name(i)}.`;
+  say.textContent = TEXT.added(name(i));
   draw(i);
   for (let generation = 1; generation <= 3 && count("c") && count("m"); generation++) {
     await wait();
     cells = next(cells);
-    say.textContent = `Generation ${generation} of 3`;
+    say.textContent = TEXT.generation(generation);
     draw();
   }
   await wait();
   const win = !count("c") && count("m") > 0, left = count("c");
-  say.textContent = win ? `${name(i)} it is! Ready for a computer that fights back?`
-    : !count("m") ? `${name(i)}: your cells died out.`
-    : `${name(i)}: ${left} dark ${left === 1 ? "cell" : "cells"} survived.`;
+  say.textContent = win ? TEXT.won(name(i))
+    : !count("m") ? TEXT.diedOut(name(i))
+    : TEXT.survived(name(i), left);
   won.hidden = !win;
   again.hidden = win;
 }
@@ -82,8 +107,8 @@ form.addEventListener("submit", async event => {
   send.disabled = false;
   if (!answer?.ok) {
     error.textContent = answer?.status === 422
-      ? "That email address doesn’t look right. Please check it."
-      : "That didn’t go through. Please write to hello@drathar.dev instead, and I’ll add you.";
+      ? TEXT.badEmail
+      : TEXT.failed;
     return;
   }
   form.hidden = true;
