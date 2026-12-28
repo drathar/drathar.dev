@@ -8,7 +8,7 @@ Everything the server needs is in `site/`. It's plain HTML, CSS and JavaScript, 
 
 ## Cellmate playtest
 
-`site/cellmate/` is the sign-up page for Cellmate's playtest, at https://drathar.dev/cellmate/. `register.php` emails each sign-up to hello@drathar.dev and stores nothing. The form needs PHP, so it only works on the server.
+`site/cellmate/` is the sign-up page for Cellmate's playtest, at https://drathar.dev/cellmate/, with a Hungarian version in `hu/`. When you change one language, change the other too. `register.php` emails each sign-up to hello@drathar.dev and stores nothing. The form needs PHP, so it only works on the server.
 
 ## Publish
 

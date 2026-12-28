@@ -9,6 +9,8 @@ body { margin: 0; background: var(--lagoon); color: #fff; font: 1.125rem/1.45 Ga
 section, header { padding: 0 clamp(1rem, 4vw, 3rem); }
 .in { max-width: 68rem; margin: 0 auto; }
 header .in { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; }
+.whole { white-space: nowrap; }
+.language { margin-left: auto; padding: .5rem; color: inherit; font-weight: 700; }
 .brand { font-weight: 700; font-size: 1.625rem; line-height: 1; }
 .brand span { font-weight: 400; font-size: 1.0625rem; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0 1.25rem; border: 0; border-radius: 1.5rem; background: #fff; color: var(--deep); font: 700 1.0625rem/1 Gabarito, system-ui, sans-serif; text-decoration: none; cursor: pointer; }
@@ -53,7 +55,11 @@ form .button:disabled { opacity: .6; cursor: default; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 .board button:focus-visible { outline: 3px solid #fff; outline-offset: -1px; }
-@media (max-width: 40rem) { .shots { grid-template-columns: repeat(3, 13rem); } .brand span { display: none; } }
+@media (max-width: 40rem) { .shots { grid-template-columns: repeat(3, 13rem); } .brand span { display: none; }
+  header .in { flex-wrap: wrap; gap: .5rem; }
+  .brand { font-size: 1.5rem; }
+  .language { padding: .5rem .25rem; font-size: 1rem; }
+  header .button { padding: 0 .75rem; font-size: 1rem; white-space: nowrap; } }
 @media (min-width: 60rem) {
   .puzzle .in { grid-template-columns: 1fr 27rem; grid-template-rows: auto 1fr; padding-top: 2rem; }
   .play { grid-column: 2; grid-row: 1 / 3; }
