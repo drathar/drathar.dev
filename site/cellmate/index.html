@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cellmate playtest: 100 empty squares, one wins</title>
+<meta name="description" content="Solve a puzzle from Cellmate, a duel played on Conway’s Game of Life, and join the Android playtest.">
+<meta name="theme-color" content="#1d7f88">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drathar.dev/cellmate/">
+<meta property="og:title" content="100 empty squares. One wins.">
+<meta property="og:description" content="Solve a puzzle from Cellmate, a duel played on Conway’s Game of Life, and join the Android playtest.">
+<meta property="og:image" content="https://drathar.dev/cellmate/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://drathar.dev/cellmate/">
+<link rel="icon" href="../assets/cellmate.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="playtest.js" defer></script>
+</head>
+<body>
+<header><div class="in">
+  <p class="brand">Cellmate <span>Duel of Life</span></p>
+  <a class="button" href="#join">Join the playtest</a>
+</div></header>
+
+<main>
+<section class="puzzle"><div class="in">
+  <div>
+    <h1>100 empty squares.<br>One wins.</h1>
+    <p class="lead">You’re the circles. Tap a square to add one, then watch three generations. Win by wiping out the dark cells with some of yours still alive.</p>
+  </div>
+  <div class="play" hidden>
+    <div class="board" id="board" role="group" aria-label="Puzzle board, columns A to I and rows 1 to 12"></div>
+    <div class="result"><p id="status" role="status"></p>
+      <button class="button" id="again" type="button" hidden>Try again</button>
+      <a class="button" id="won" href="#join" hidden>Join the playtest</a></div>
+  </div>
+  <ul class="rules">
+    <li><span class="mini" data-cells="m...m..m."></span><p><b>Two or three neighbours:</b> the cell lives.</p></li>
+    <li><span class="mini" data-cells="m.m.x.m.m"></span><p><b>Any other number:</b> it dies.</p></li>
+    <li><span class="mini" data-cells="m...+m.m."></span><p><b>Empty, with exactly three:</b> a new cell, for whoever owns most of them.</p></li>
+  </ul>
+</div></section>
+
+<section class="match"><div class="in">
+  <h2>In a match, the computer moves too.</h2>
+  <p>You each start with four cells. Every few generations you both pick a square in secret, and the new cells land together. Run out of cells and you lose.</p>
+  <div class="shots" tabindex="0" role="group" aria-label="Screenshots">
+    <div><img src="match.png" width="540" height="960" loading="lazy" alt="A match in the Night theme, level at 21 cells each"><p><b>Read the board.</b> Dots are born next. Crosses die next.</p></div>
+    <div><img src="win.png" width="540" height="960" loading="lazy" alt="The win screen, after the computer ran out of cells"><p><b>Wipe it out.</b> Or have more cells when time runs out.</p></div>
+    <div><img src="challenges.png" width="540" height="960" loading="lazy" alt="The challenges screen, with today’s four and the full collection"><p><b>Come back daily.</b> Four new puzzles a day, and 100 more.</p></div>
+  </div>
+  <p>Four levels, from Easy to Extreme. No ads, and it plays offline. Three tiny lessons take you to your first win.</p>
+</div></section>
+
+<section class="join" id="join"><div class="in">
+  <div>
+    <h2>Join the playtest</h2>
+    <ul class="facts">
+      <li><b>You need an Android phone,</b> version 8 or newer. There’s no iPhone version to test yet, sorry.</li>
+      <li><b>I’ll email your invitation.</b> I add everyone by hand, so give me a day or two.</li>
+      <li><b>Then play, and be honest.</b> Tell me what confused, bored or hooked you. It’s unpaid, and two weeks would help me most.</li>
+    </ul>
+  </div>
+  <form id="form" action="register.php" method="post">
+    <label>Google account email <small>The one you use in the Play Store on your phone.</small>
+      <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+    <label>Name <small>Optional, so I know what to call you.</small>
+      <input type="text" name="name" autocomplete="given-name" maxlength="80"></label>
+    <label class="trap" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <button class="button" type="submit">Register for the playtest</button>
+    <p class="error" id="error" role="alert"></p>
+    <p class="note">I use these only to run the playtest, which includes adding your address to Google’s tester list. I delete them when the test ends, or sooner if you write to <a href="mailto:hello@drathar.dev">hello@drathar.dev</a>. <a href="https://drathar.github.io/cellmate-privacy/">Privacy policy</a></p>
+  </form>
+  <div class="done" id="done" tabindex="-1" hidden><h2>You’re on the list.</h2><p>Look for an invitation in your inbox in the next day or two, and check Spam too. Did the puzzle beat you? <a href="#board">Have another go.</a></p></div>
+</div></section>
+</main>
+</body>
+</html>
