@@ -59,9 +59,9 @@ function draw() {
       pen.roundRect(x + inset * size, y + inset * size, size * (1 - 2 * inset), size * (1 - 2 * inset), radius * size);
       pen.fill();
     };
-    shape("#232e63", .06, .18);
-    if (cell === MINE) shape("#f5b82e", .06, .18);
-    if (cell === YOURS) shape("#fff", .1, .4);
+    shape("#242a31", .06, .18);
+    if (cell === MINE) shape("#ff7a66", .06, .18);
+    if (cell === YOURS) shape("#fff", .08, .42);
     if (square === cursor && canvas.matches(":focus-visible")) {
       pen.strokeStyle = "#fff";
       pen.lineWidth = size * .14;
