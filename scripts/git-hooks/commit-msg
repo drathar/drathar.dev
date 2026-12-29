@@ -1,0 +1,23 @@
+#!/bin/sh
+# Checks the Conventional Commits subject format: "<type>(<scope>): <subject>", at most 72 characters.
+# Enable once per clone with: git config core.hooksPath scripts/git-hooks
+
+subject=$(grep -v '^#' "$1" | grep -v '^[[:space:]]*$' | head -n 1)
+
+# Messages git generates for history operations are not authored commits.
+case "$subject" in
+    "Merge "* | "Revert "* | "fixup! "* | "squash! "* | "amend! "*) exit 0 ;;
+esac
+
+fail() {
+    echo "commit-msg: $1" >&2
+    echo "commit-msg: expected \"<type>(<scope>): <subject>\", e.g. \"fix(ui): keep screen titles on one line\"." >&2
+    echo "commit-msg: types: feat fix refactor test build chore docs perf style ci revert" >&2
+    exit 1
+}
+
+printf '%s\n' "$subject" | grep -Eq '^(feat|fix|refactor|test|build|chore|docs|perf|style|ci|revert)(\([a-z0-9._/-]+\))?!?: [^[:space:]].*$' ||
+    fail "the subject is not a Conventional Commits header: $subject"
+
+length=$(printf '%s' "$subject" | wc -m | tr -d ' ')
+[ "$length" -le 72 ] || fail "the subject is $length characters long; keep it at 72 or fewer."

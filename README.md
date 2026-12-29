@@ -29,4 +29,12 @@ To upload by hand:
 scp -r site/* c81565drathar@wh16.rackhost.hu:/web/drathar.dev/
 ```
 
+## Commits
+
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/). Switch on the check once in each clone:
+
+```bash
+git config core.hooksPath scripts/git-hooks
+```
+
 The font is [Gabarito](site/assets/gabarito-OFL.txt), under the SIL Open Font License.
