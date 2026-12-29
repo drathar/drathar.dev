@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ciphermate playtest: 360 codes, one fits</title>
+<meta name="description" content="Solve a puzzle from Ciphermate, a game about cracking a code of colored pins, and join the Android playtest.">
+<meta name="theme-color" content="#1d7f88">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drathar.dev/ciphermate/">
+<meta property="og:title" content="360 codes. One fits.">
+<meta property="og:description" content="Solve a puzzle from Ciphermate, a game about cracking a code of colored pins, and join the Android playtest.">
+<meta property="og:image" content="https://drathar.dev/ciphermate/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://drathar.dev/ciphermate/">
+<link rel="alternate" hreflang="en" href="https://drathar.dev/ciphermate/">
+<link rel="alternate" hreflang="hu" href="https://drathar.dev/ciphermate/hu/">
+<link rel="icon" href="../assets/ciphermate.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="playtest.js" defer></script>
+</head>
+<body>
+<header><div class="in">
+  <p class="brand">Ciphermate <span>Crack the Code</span></p>
+  <a class="language" href="hu/" lang="hu" hreflang="hu">Magyar</a>
+  <a class="button" href="#join">Join the playtest</a>
+</div></header>
+
+<main>
+<section class="puzzle"><div class="in">
+  <div>
+    <h1>360 codes.<br>One fits.</h1>
+    <p class="lead">Four pins are hidden, each a different color. Three guesses already have their answers. Tap the colors to build the one code that fits them all.</p>
+  </div>
+  <div class="play" id="puzzle" hidden>
+    <div class="tray">
+      <ol class="clues" id="clues"></ol>
+      <div class="row"><b aria-hidden="true">?</b><div id="row" role="group" aria-label="Your code"></div></div>
+      <div class="colors" id="colors" role="group" aria-label="Colors"></div>
+    </div>
+    <div class="result"><p id="status" role="status"></p>
+      <button class="button" id="check" type="button">Check</button>
+      <a class="button" id="won" href="#join" hidden>Join the playtest</a></div>
+  </div>
+  <ul class="rules">
+    <li><span class="marks"><i></i></span><p><b>A solid dot:</b> a right color in the right place.</p></li>
+    <li><span class="marks"><i class="ring"></i></span><p><b>A ring:</b> a right color in the wrong place.</p></li>
+    <li><p>They don’t say which pin they’re about. That’s for you to work out.</p></li>
+  </ul>
+</div></section>
+
+<section class="match"><div class="in">
+  <h2>In a full game, you make the guesses.</h2>
+  <p>The game hides a code of four or five pins. Each guess you make gets an answer, and each answer rules out more codes. Find the right one before your guesses run out.</p>
+  <div class="shots" tabindex="0" role="group" aria-label="Screenshots">
+    <div><img src="game.png" width="540" height="1134" loading="lazy" alt="A Medium game in the Night theme, at the fifth of ten guesses"><p><b>Crack the code.</b> Every answer brings you closer.</p></div>
+    <div><img src="lie.png" width="540" height="1134" loading="lazy" alt="A Spot the lie challenge with six answered guesses, one of them false"><p><b>Spot the lie.</b> One of these answers is false.</p></div>
+    <div><img src="challenges.png" width="540" height="1134" loading="lazy" alt="The challenges screen, with today’s four and the full collection"><p><b>Come back daily.</b> Four new challenges a day, and 100 more.</p></div>
+  </div>
+  <p>Four levels, from Easy to Extreme, and a guided first game. You can choose other pin colors, and show shapes on the pins. No ads, and it plays offline.</p>
+</div></section>
+
+<section class="join" id="join"><div class="in">
+  <div>
+    <h2>Join the playtest</h2>
+    <ul class="facts">
+      <li><b>You need an Android phone,</b> version 8 or newer. There’s no iPhone version to test yet, sorry.</li>
+      <li><b>Your invitation comes by email,</b> from Firebase, Google’s service for test apps. I add everyone by hand, so give me a day or two.</li>
+      <li><b>Open it on your phone.</b> The game isn’t in the Play Store yet, so Android may ask you to allow the install.</li>
+      <li><b>Then play, and be honest.</b> Tell me what confused, bored or hooked you. It’s unpaid.</li>
+    </ul>
+  </div>
+  <form id="form" action="register.php" method="post">
+    <label>Google account email <small>The one you use in the Play Store on your phone.</small>
+      <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+    <label>Name <small>Optional, so I know what to call you.</small>
+      <input type="text" name="name" autocomplete="given-name" maxlength="80"></label>
+    <label class="trap" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="note">I use these only to run the playtest: to invite you, and to write to you about it. That includes adding your address to Google’s tester list. When the playtest ends, I delete them and take you off the list. To leave sooner, write to <a href="mailto:hello@drathar.dev">hello@drathar.dev</a>. <a href="https://drathar.github.io/ciphermate-privacy/">Privacy policy</a></p>
+    <button class="button" type="submit">Register for the playtest</button>
+    <p class="error" id="error" role="alert"></p>
+  </form>
+  <div class="done" id="done" tabindex="-1" hidden><h2>You’re on the list.</h2><p>Look for an email from Firebase in the next day or two, and check Spam too. Haven’t cracked the code yet? <a href="#puzzle">Have another go.</a></p></div>
+</div></section>
+</main>
+</body>
+</html>
