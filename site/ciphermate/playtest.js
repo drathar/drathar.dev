@@ -24,7 +24,7 @@ const TEXT = {
     filled: (place, color) => `${place}. hely, ${color}, koppints rá, ha kivennéd`,
     empty: place => `${place}. hely, üres`,
     ask: "Melyik kód illik mindhárom válaszhoz?",
-    full: "Megtelt a sorod. Koppints benne egy bábura, ha kivennéd.",
+    full: "Megtelt a sorod. Koppints benne egy korongra, ha kivennéd.",
     unfinished: "Előbb töltsd ki mind a négy helyet.",
     repeats: "Itt egy szín csak egyszer szerepelhet.",
     misses: rows => rows.length === 3 ? "Ez egyik válaszhoz sem illik."
