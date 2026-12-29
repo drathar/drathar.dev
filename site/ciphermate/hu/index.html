@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ciphermate-teszt: 360 kód, csak egy jó</title>
+<meta name="description" content="Oldj meg egy feladványt a Ciphermate-ből, amelyben színes bábukból álló kódot kell feltörni, és jelentkezz az androidos tesztre.">
+<meta name="theme-color" content="#1d7f88">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drathar.dev/ciphermate/hu/">
+<meta property="og:title" content="360 kód. Csak egy jó.">
+<meta property="og:description" content="Oldj meg egy feladványt a Ciphermate-ből, amelyben színes bábukból álló kódot kell feltörni, és jelentkezz az androidos tesztre.">
+<meta property="og:image" content="https://drathar.dev/ciphermate/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://drathar.dev/ciphermate/hu/">
+<link rel="alternate" hreflang="en" href="https://drathar.dev/ciphermate/">
+<link rel="alternate" hreflang="hu" href="https://drathar.dev/ciphermate/hu/">
+<link rel="icon" href="../../assets/ciphermate.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../playtest.js" defer></script>
+</head>
+<body>
+<header><div class="in">
+  <p class="brand">Ciphermate <span>Crack the Code</span></p>
+  <a class="language" href="../" lang="en" hreflang="en">English</a>
+  <a class="button" href="#join">Jelentkezem</a>
+</div></header>
+
+<main>
+<section class="puzzle"><div class="in">
+  <div>
+    <h1>360 kód.<br>Csak egy jó.</h1>
+    <p class="lead">Négy bábu van elrejtve, mind más színű. Három tippre már megjött a válasz. Koppints a színekre, és rakd ki azt az egyetlen kódot, amelyik mindháromhoz illik.</p>
+  </div>
+  <div class="play" id="puzzle" hidden>
+    <div class="tray">
+      <ol class="clues" id="clues"></ol>
+      <div class="row"><b aria-hidden="true">?</b><div id="row" role="group" aria-label="A te kódod"></div></div>
+      <div class="colors" id="colors" role="group" aria-label="Színek"></div>
+    </div>
+    <div class="result"><p id="status" role="status"></p>
+      <button class="button" id="check" type="button">Ellenőrzés</button>
+      <a class="button" id="won" href="#join" hidden>Jelentkezem</a></div>
+  </div>
+  <ul class="rules">
+    <li><span class="marks"><i></i></span><p><b>Teli pont:</b> jó szín, jó helyen.</p></li>
+    <li><span class="marks"><i class="ring"></i></span><p><b>Karika:</b> jó szín, rossz helyen.</p></li>
+    <li><p>Azt nem árulják el, melyik báburól szólnak. Erre neked kell rájönnöd.</p></li>
+  </ul>
+</div></section>
+
+<section class="match"><div class="in">
+  <h2>Egy teljes játszmában te tippelsz.</h2>
+  <p>A játék elrejt egy négy vagy öt bábuból álló kódot. Minden tippedre választ kapsz, és minden válasz kizár néhány kódot. Találd meg a jót, mielőtt elfogynak a tippjeid.</p>
+  <div class="shots" tabindex="0" role="group" aria-label="Képernyőképek">
+    <div><img src="../game.png" width="540" height="1134" loading="lazy" alt="Egy közepes szintű játszma az éjszakai színvilágban, a tízből az ötödik tippnél"><p><b>Törd fel a kódot.</b> Minden válasszal közelebb jutsz.</p></div>
+    <div><img src="../lie.png" width="540" height="1134" loading="lazy" alt="Egy feladvány hat megválaszolt tippel, amelyek közül az egyik válasz hamis"><p><b>Leplezd le a hazugságot.</b> Az egyik válasz hamis.</p></div>
+    <div><img src="../challenges.png" width="540" height="1134" loading="lazy" alt="A feladványok képernyője, a mai néggyel és a teljes gyűjteménnyel"><p><b>Játssz naponta.</b> Mindennap négy új feladvány, és még 100 a gyűjteményben.</p></div>
+  </div>
+  <p>Négy szint, a könnyűtől az extrémig, és az első játszmában segítséget is kapsz. Választhatsz más színeket a bábukhoz, és alakzatokat is tehetsz rájuk. Nincs reklám, és internet nélkül is működik. A játék egyelőre angol nyelvű.</p>
+</div></section>
+
+<section class="join" id="join"><div class="in">
+  <div>
+    <h2>Jelentkezz a tesztre</h2>
+    <ul class="facts">
+      <li><b>Androidos telefon kell hozzá,</b> 8-as vagy újabb verzióval. <span class="whole">iPhone-ra</span> sajnos még nem tudod kipróbálni.</li>
+      <li><b>E-mailben kapsz meghívót</b> a Firebase-től, a Google tesztelésre való szolgáltatásától. Mindenkit kézzel veszek fel, úgyhogy adj <span class="whole">egy-két</span> napot.</li>
+      <li><b>A telefonodon nyisd meg.</b> A játék még nincs a Play Áruházban, ezért az Android engedélyt kérhet a telepítéshez.</li>
+      <li><b>Játssz, és légy őszinte.</b> Meséld el, mi volt zavaros, mi volt unalmas, és mi fogott meg. Fizetni nem tudok érte.</li>
+    </ul>
+  </div>
+  <form id="form" action="../register.php" method="post">
+    <label>A Google-fiókod e-mail-címe <small>Amelyiket a telefonodon a Play Áruházban használod.</small>
+      <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+    <label>Név <small>Nem kötelező, csak hogy tudjam, hogyan szólítsalak.</small>
+      <input type="text" name="name" autocomplete="given-name" maxlength="80"></label>
+    <label class="trap" aria-hidden="true">Ezt hagyd üresen <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="note">Ezeket csak a teszthez használom: hogy meghívjalak, és írjak neked a tesztről. Ehhez az <span class="whole">e-mail-címedet</span> a Google tesztelői listájára is felveszem. A teszt végén törlöm az adataidat, és leveszlek a listáról. Ha előbb szeretnél kiszállni, írj a <a href="mailto:hello@drathar.dev">hello@drathar.dev</a> címre. <a href="https://drathar.github.io/ciphermate-privacy/hu/">Adatvédelmi tájékoztató</a></p>
+    <button class="button" type="submit">Jelentkezem a tesztre</button>
+    <p class="error" id="error" role="alert"></p>
+  </form>
+  <div class="done" id="done" tabindex="-1" hidden><h2>Rajta vagy a listán.</h2><p><span class="whole">Egy-két</span> napon belül keresd a Firebase levelét a postafiókodban, és nézd meg a spam mappát is. Még nem törted fel a kódot? <a href="#puzzle">Próbáld újra.</a></p></div>
+</div></section>
+</main>
+</body>
+</html>
