@@ -61,21 +61,29 @@
     <h2>Join the playtest</h2>
     <ul class="facts">
       <li><b>You need an Android phone,</b> version 8 or newer. There’s no iPhone version to test yet, sorry.</li>
-      <li><b>I’ll email your invitation.</b> I add everyone by hand, so give me a day or two.</li>
+      <li><b>Start right away.</b> Use the same Google account you use in the Play Store.</li>
       <li><b>Then play, and be honest.</b> Tell me what confused, bored or hooked you. It’s unpaid, and two weeks would help me most.</li>
     </ul>
   </div>
-  <form id="form" action="register.php" method="post">
-    <label>Google account email <small>The one you use in the Play Store on your phone.</small>
-      <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
-    <label>Name <small>Optional, so I know what to call you.</small>
-      <input type="text" name="name" autocomplete="given-name" maxlength="80"></label>
-    <label class="trap" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-    <button class="button" type="submit">Register for the playtest</button>
-    <p class="error" id="error" role="alert"></p>
-    <p class="note">I use these only to run the playtest, which includes adding your address to Google’s tester list. I delete them when the test ends, or sooner if you write to <a href="mailto:hello@drathar.dev">hello@drathar.dev</a>. <a href="https://drathar.github.io/cellmate-privacy/">Privacy policy</a></p>
-  </form>
-  <div class="done" id="done" tabindex="-1" hidden><h2>You’re on the list.</h2><p>Look for an invitation in your inbox in the next day or two, and check Spam too. Did the puzzle beat you? <a href="#board">Have another go.</a></p></div>
+  <div class="steps">
+    <div class="step" id="group">
+      <p class="count"><i class="on"></i><i></i>Step 1 of 2</p>
+      <h3 tabindex="-1">First, join the tester group.</h3>
+      <p>Google only lets group members in. Come back here afterwards.</p>
+      <!-- PLACEHOLDER: the join page of the Cellmate Google Group -->
+      <a class="button" href="https://example.com/PLACEHOLDER-cellmate-group" target="_blank">Join the group</a>
+      <button class="text" type="button" hidden>I’m already in the group</button>
+    </div>
+    <div class="step" id="game">
+      <p class="count"><i class="on"></i><i class="on"></i>Step 2 of 2</p>
+      <h3 tabindex="-1">Now get the game.</h3>
+      <p>Accept the test, then install it from Google Play.</p>
+      <!-- PLACEHOLDER: the join link of Cellmate's closed test in Play Console -->
+      <a class="button" href="https://example.com/PLACEHOLDER-cellmate-test">Get Cellmate</a>
+      <button class="text" type="button" hidden>I haven’t joined the group yet</button>
+    </div>
+    <p class="note">Joining the group shares your Google address and display name with me, and other testers can’t see them. I use them only for the playtest. I delete them when the test ends, or sooner if you write to <a href="mailto:hello@drathar.dev">hello@drathar.dev</a>. <a href="https://drathar.github.io/cellmate-privacy/">Privacy policy</a></p>
+  </div>
 </div></section>
 </main>
 </body>

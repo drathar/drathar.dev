@@ -41,15 +41,15 @@ h2 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; letter-spacing: -.01e
 .shots img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border: 2px solid #3a434d; border-radius: 1.25rem; margin-bottom: .75rem; }
 .join { background: #fff; color: var(--ink); }
 .join .in { display: grid; gap: 2rem 4rem; padding: 3.5rem 0; }
-form, .done { display: grid; gap: 1.25rem; max-width: 30rem; }
-label { display: grid; gap: .375rem; font-weight: 700; }
-label small { font-weight: 400; font-size: 1rem; }
-input { width: 100%; min-height: 3rem; padding: 0 .875rem; border: 2px solid #6b7a82; border-radius: .625rem; background: #fff; color: inherit; font: 400 1.125rem Gabarito, system-ui, sans-serif; }
-form .button { background: var(--lagoon); color: #fff; min-height: 3.25rem; }
-form .button:disabled { opacity: .6; cursor: default; }
+.steps { display: grid; gap: 1.5rem; max-width: 30rem; align-content: start; }
+.step { display: grid; gap: 1rem; }
+.step h3 { font-size: 1.75rem; line-height: 1.1; text-wrap: balance; }
+.step .button { min-height: 3.25rem; background: var(--lagoon); color: #fff; }
+.count { display: flex; align-items: center; gap: .5rem; font-weight: 700; }
+.count i { width: 1rem; aspect-ratio: 1; border: 2px solid var(--lagoon); border-radius: 50%; }
+.count .on { background: var(--lagoon); }
+.text { justify-self: start; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--lagoon); font: 700 1.0625rem Gabarito, system-ui, sans-serif; text-align: start; text-decoration: underline; cursor: pointer; }
 .note { font-size: 1rem; }
-.error { color: #a3261a; font-weight: 700; }
-.trap { position: absolute; left: -100vw; }
 .join a { color: inherit; }
 .facts { display: grid; gap: .75rem; margin-top: 1.25rem; }
 [hidden] { display: none !important; }
