@@ -4,15 +4,19 @@ My business card on the web: who I am, how to reach me, and the apps I'm working
 
 The board on the card is Conway's Game of Life with Cellmate's two-sided rules. Visitors can add their own cells and press Play.
 
-Everything the server needs is in `site/`. It's plain HTML, CSS and JavaScript, with no build step and no third-party requests, apart from one PHP script for each playtest. Open `site/index.html` in a browser to preview it.
+Everything the server needs is in `site/`. It's plain HTML, CSS and JavaScript, with no build step and no third-party requests. Open `site/index.html` in a browser to preview it.
 
 ## Cellmate playtest
 
-`site/cellmate/` is the sign-up page for Cellmate's playtest, at https://drathar.dev/cellmate/, with a Hungarian version in `hu/`. When you change one language, change the other too. `register.php` emails each sign-up to hello@drathar.dev and stores nothing. The form needs PHP, so it only works on the server.
+`site/cellmate/` is the sign-up page for Cellmate's playtest, at https://drathar.dev/cellmate/, with a Hungarian version in `hu/`. When you change one language, change the other too. Testers first join the game's Google Group, then get the game from its closed test on Google Play. The page never sees their address. It can't tell whether someone joined either, so it only remembers the last step in their browser.
+
+The group must let anyone join, and let only owners and managers see the members and their email addresses, because the page promises that other testers can't.
 
 ## Ciphermate playtest
 
-`site/ciphermate/` is the same for Ciphermate, at https://drathar.dev/ciphermate/. What the form collects, and what the text beside its button promises, must match the [privacy policy](https://drathar.github.io/ciphermate-privacy/).
+`site/ciphermate/` is the same for Ciphermate, at https://drathar.dev/ciphermate/. It has its own group and its own closed test.
+
+What both pages say about the testers' data must match the privacy policies of [Cellmate](https://drathar.github.io/cellmate-privacy/) and [Ciphermate](https://drathar.github.io/ciphermate-privacy/).
 
 ## Publish
 
