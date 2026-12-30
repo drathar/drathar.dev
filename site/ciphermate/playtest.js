@@ -15,8 +15,6 @@ const TEXT = {
     misses: rows => rows.length === 3 ? "That doesn’t fit any of the three answers."
       : `That doesn’t fit ${rows.length === 1 ? "answer" : "answers"} ${rows.join(" and ")}.`,
     solved: "Solved! That’s the only code that fits.",
-    badEmail: "That email address doesn’t look right. Please check it.",
-    failed: "That didn’t go through. Please write to hello@drathar.dev instead, and I’ll add you.",
   },
   hu: {
     colors: ["Piros", "Sárga", "Zöld", "Kék", "Fehér", "Lila"],
@@ -30,8 +28,6 @@ const TEXT = {
     misses: rows => rows.length === 3 ? "Ez egyik válaszhoz sem illik."
       : `Ez nem illik ${rows.length === 1 ? "ehhez a válaszhoz" : "ezekhez a válaszokhoz"}: ${rows.join(" és ")}.`,
     solved: "Megfejtetted! Ez az egyetlen kód, amely illik.",
-    badEmail: "Ez az e-mail-cím nem tűnik jónak. Nézd meg még egyszer!",
-    failed: "Ez most nem ment át. Írj inkább a hello@drathar.dev címre, és felveszlek.",
   },
 }[document.documentElement.lang];
 
@@ -94,22 +90,21 @@ check.addEventListener("click", () => {
 document.querySelector(".play").hidden = false;
 draw(TEXT.ask);
 
-const form = document.getElementById("form"), error = document.getElementById("error");
-form.addEventListener("submit", async event => {
-  event.preventDefault();
-  const send = form.querySelector("button");
-  send.disabled = true;
-  error.textContent = "";
-  const answer = await fetch(form.action, { method: "POST", body: new FormData(form) }).catch(() => null);
-  send.disabled = false;
-  if (!answer?.ok) {
-    error.textContent = answer?.status === 422
-      ? TEXT.badEmail
-      : TEXT.failed;
-    return;
-  }
-  form.hidden = true;
-  const done = document.getElementById("done");
-  done.hidden = false;
-  done.focus();
-});
+// The page can't see who joined the group, so either button in step 1 leads to step 2.
+const group = document.getElementById("group"), game = document.getElementById("game");
+function showStep(step) {
+  group.hidden = step !== group;
+  game.hidden = step !== game;
+}
+function goTo(step) {
+  showStep(step);
+  step.querySelector("h3").focus();
+  // Storage can be switched off. Then the page starts at step 1 next time.
+  try { localStorage.setItem("ciphermate-step", step.id); } catch {}
+}
+let saved;
+try { saved = localStorage.getItem("ciphermate-step"); } catch {}
+showStep(saved === "game" ? game : group);
+document.querySelectorAll(".step .text").forEach(button => button.hidden = false);
+group.querySelectorAll(".button, .text").forEach(button => button.addEventListener("click", () => goTo(game)));
+game.querySelector(".text").addEventListener("click", () => goTo(group));

@@ -65,21 +65,29 @@
     <h2>Jelentkezz a tesztre</h2>
     <ul class="facts">
       <li><b>Androidos telefon kell hozzá,</b> 8-as vagy újabb verzióval. <span class="whole">iPhone-ra</span> sajnos még nincs.</li>
-      <li><b>E-mailben küldöm a meghívót.</b> Mindenkit kézzel veszek fel, úgyhogy adj <span class="whole">egy-két</span> napot.</li>
+      <li><b>Azonnal kezdheted.</b> Ugyanazt a <span class="whole">Google-fiókot</span> használd, amelyiket a Play Áruházban.</li>
       <li><b>Játssz, és légy őszinte.</b> Meséld el, mi volt zavaros, mi volt unalmas, és mi fogott meg. Fizetni nem tudok érte, és az segít a legtöbbet, ha két hétig a telefonodon hagyod a játékot.</li>
     </ul>
   </div>
-  <form id="form" action="../register.php" method="post">
-    <label>A Google-fiókod e-mail-címe <small>Amelyiket a telefonodon a Play Áruházban használod.</small>
-      <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
-    <label>Név <small>Nem kötelező, csak hogy tudjam, hogyan szólítsalak.</small>
-      <input type="text" name="name" autocomplete="given-name" maxlength="80"></label>
-    <label class="trap" aria-hidden="true">Ezt hagyd üresen <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-    <p class="note">Ezeket csak a teszthez használom: hogy meghívjalak, és írjak neked a tesztről. Ehhez az <span class="whole">e-mail-címedet</span> a Google tesztelői listájára is felveszem. A teszt végén törlöm az adataidat, és leveszlek a listáról. Ha előbb szeretnél kiszállni, írj a <a href="mailto:hello@drathar.dev">hello@drathar.dev</a> címre. <a href="https://drathar.github.io/ciphermate-privacy/hu/">Adatvédelmi tájékoztató</a></p>
-    <button class="button" type="submit">Jelentkezem a tesztre</button>
-    <p class="error" id="error" role="alert"></p>
-  </form>
-  <div class="done" id="done" tabindex="-1" hidden><h2>Rajta vagy a listán.</h2><p><span class="whole">Egy-két</span> napon belül keresd a meghívót a postafiókodban, és nézd meg a spam mappát is. Még nem törted fel a kódot? <a href="#puzzle">Próbáld újra.</a></p></div>
+  <div class="steps">
+    <div class="step" id="group">
+      <p class="count"><i class="on"></i><i></i>1. lépés a 2-ből</p>
+      <h3 tabindex="-1">Először lépj be a tesztelői csoportba.</h3>
+      <p>A Google csak a csoport tagjait engedi be. Utána gyere vissza ide.</p>
+      <!-- PLACEHOLDER: the join page of the Ciphermate Google Group -->
+      <a class="button" href="https://example.com/PLACEHOLDER-ciphermate-group" target="_blank">Belépek a csoportba</a>
+      <button class="text" type="button" hidden>Már tag vagyok</button>
+    </div>
+    <div class="step" id="game">
+      <p class="count"><i class="on"></i><i class="on"></i>2. lépés a 2-ből</p>
+      <h3 tabindex="-1">Most töltsd le a játékot.</h3>
+      <p>Fogadd el a tesztet, aztán telepítsd a játékot a Google Playről.</p>
+      <!-- PLACEHOLDER: the join link of Ciphermate's closed test in Play Console -->
+      <a class="button" href="https://example.com/PLACEHOLDER-ciphermate-test">Kérem a Ciphermate-et</a>
+      <button class="text" type="button" hidden>Még nem léptem be a csoportba</button>
+    </div>
+    <p class="note">Ha belépsz a csoportba, látni fogom a <span class="whole">Google-fiókod</span> <span class="whole">e-mail-címét</span> és a megjelenített nevedet, a többi tesztelő viszont nem. Csak a teszthez használom őket. A teszt végén törlöm őket, vagy előbb, ha írsz a <a href="mailto:hello@drathar.dev">hello@drathar.dev</a> címre. <a href="https://drathar.github.io/ciphermate-privacy/hu/">Adatvédelmi tájékoztató</a></p>
+  </div>
 </div></section>
 </main>
 </body>
